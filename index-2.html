@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bryttany the Bad*** 👑</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF3E8A;
+    --yellow: #FFD93D;
+    --mint: #06D6A0;
+    --purple: #7B2FBE;
+    --coral: #FF6B6B;
+    --dark: #1A1A2E;
+    --card: #16213E;
+    --text: #EAEAEA;
+    --gold: #FFD700;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 20% 20%, rgba(255,62,138,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(123,47,190,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(6,214,160,0.04) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 30px 0 20px;
+  }
+
+  .header h1 {
+    font-family: 'Boogaloo', cursive;
+    font-size: 3.2rem;
+    background: linear-gradient(135deg, var(--pink), var(--yellow), var(--mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-top: 10px;
+    letter-spacing: 1px;
+  }
+
+  .date-display {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 6px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* XP BAR */
+  .xp-section {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .xp-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--yellow);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .xp-bar-outer {
+    background: rgba(255,255,255,0.08);
+    border-radius: 50px;
+    height: 18px;
+    overflow: hidden;
+  }
+
+  .xp-bar-inner {
+    height: 100%;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--yellow), var(--pink));
+    transition: width 0.6s cubic-bezier(.34,1.56,.64,1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .xp-bar-inner::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer { to { left: 100%; } }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 14px 0; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.07);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .card.pink::before { background: linear-gradient(90deg, var(--pink), var(--coral)); }
+  .card.mint::before { background: linear-gradient(90deg, var(--mint), #0099cc); }
+  .card.gold::before { background: linear-gradient(90deg, var(--gold), var(--yellow)); }
+  .card.purple::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+
+  .card-title {
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 8px;
+  }
+
+  /* STAT CARDS */
+  .stat-value {
+    font-family: 'Boogaloo', cursive;
+    font-size: 2.8rem;
+    line-height: 1;
+  }
+
+  .stat-value.pink { color: var(--pink); }
+  .stat-value.mint { color: var(--mint); }
+  .stat-value.gold { color: var(--gold); }
+
+  .stat-sub {
+    font-size: 0.75rem;
+    opacity: 0.5;
+    margin-top: 4px;
+  }
+
+  /* VAULT */
+  .vault-card {
+    background: linear-gradient(135deg, #0f3460, #16213E);
+    border: 1px solid rgba(6,214,160,0.3);
+    border-radius: 18px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vault-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--mint), #0099cc);
+  }
+
+  .vault-lock {
+    font-size: 2rem;
+    margin-bottom: 4px;
+  }
+
+  .vault-amount {
+    font-family: 'Boogaloo', cursive;
+    font-size: 3rem;
+    color: var(--mint);
+    line-height: 1;
+  }
+
+  .vault-tag {
+    display: inline-block;
+    background: rgba(6,214,160,0.15);
+    color: var(--mint);
+    border-radius: 50px;
+    padding: 3px 10px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* BOSS DEALS */
+  .boss-section { margin: 14px 0; }
+
+  .section-title {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .boss-deal {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .boss-deal:hover { transform: translateX(4px); border-color: rgba(255,62,138,0.3); }
+
+  .boss-deal.done {
+    opacity: 0.5;
+    border-color: rgba(6,214,160,0.3);
+    background: rgba(6,214,160,0.05);
+  }
+
+  .boss-deal.done .deal-text { text-decoration: line-through; }
+
+  .deal-check {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .boss-deal.done .deal-check {
+    background: var(--mint);
+    border-color: var(--mint);
+  }
+
+  .deal-text { font-weight: 700; font-size: 0.95rem; flex: 1; }
+
+  .deal-xp {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--yellow);
+    background: rgba(255,217,61,0.1);
+    border-radius: 50px;
+    padding: 3px 10px;
+  }
+
+  /* FUN TOKENS */
+  .token {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    background: rgba(255,217,61,0.15);
+    border: 2px solid rgba(255,217,61,0.3);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .token:hover { transform: scale(1.1); }
+  .token.spent { opacity: 0.25; filter: grayscale(1); }
+
+  .tokens-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+
+  /* FUN CHALLENGE */
+  .fun-challenge {
+    background: linear-gradient(135deg, rgba(255,62,138,0.1), rgba(123,47,190,0.1));
+    border: 1px dashed rgba(255,62,138,0.4);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    margin: 14px 0;
+  }
+
+  .challenge-emoji { font-size: 3rem; margin-bottom: 8px; }
+  .challenge-title {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.4rem;
+    color: var(--pink);
+    margin-bottom: 6px;
+  }
+
+  .challenge-desc { font-size: 0.9rem; opacity: 0.7; line-height: 1.5; }
+
+  .challenge-btn {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 28px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: transform 0.2s;
+  }
+
+  .challenge-btn:hover { transform: scale(1.05); }
+
+  /* SPENDING TRACKER */
+  .spend-tracker {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.07);
+    margin: 14px 0;
+  }
+
+  .spend-bar-outer {
+    background: rgba(255,255,255,0.08);
+    border-radius: 50px;
+    height: 22px;
+    overflow: hidden;
+    margin: 12px 0 8px;
+  }
+
+  .spend-bar-inner {
+    height: 100%;
+    border-radius: 50px;
+    transition: width 0.5s ease, background 0.5s ease;
+  }
+
+  .spend-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    opacity: 0.5;
+  }
+
+  .spend-input-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .spend-input {
+    flex: 1;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+  }
+
+  .spend-input:focus { border-color: var(--pink); }
+
+  .spend-btn {
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .spend-btn:hover { transform: scale(1.05); }
+
+  /* MOTIVATIONAL BURST */
+  .burst {
+    position: fixed;
+    pointer-events: none;
+    font-size: 2rem;
+    z-index: 9999;
+    animation: burstAnim 1.2s forwards;
+  }
+
+  @keyframes burstAnim {
+    0% { transform: scale(0) translateY(0); opacity: 1; }
+    60% { transform: scale(1.4) translateY(-60px); opacity: 1; }
+    100% { transform: scale(1) translateY(-120px); opacity: 0; }
+  }
+
+  /* POPUP */
+  .popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .popup-overlay.show { opacity: 1; pointer-events: all; }
+
+  .popup {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 36px;
+    text-align: center;
+    max-width: 340px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+  }
+
+  .popup-overlay.show .popup { transform: scale(1); }
+
+  .popup h2 {
+    font-family: 'Boogaloo', cursive;
+    font-size: 2rem;
+    margin: 12px 0 8px;
+  }
+
+  .popup p { opacity: 0.7; line-height: 1.5; font-size: 0.9rem; }
+
+  .popup-btn {
+    background: linear-gradient(135deg, var(--mint), #0099cc);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-top: 20px;
+    letter-spacing: 1px;
+  }
+
+  /* FOOTER TIP */
+  .coach-tip {
+    background: rgba(255,217,61,0.06);
+    border: 1px solid rgba(255,217,61,0.15);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin: 14px 0 30px;
+  }
+
+  .tip-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .tip-text { font-size: 0.85rem; line-height: 1.6; opacity: 0.8; }
+  .tip-text strong { color: var(--yellow); }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .header h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>👑 BRYTTANY THE BAD***</h1>
+    <div class="level-badge">⚡ LEVEL <span id="levelNum">1</span> &nbsp;·&nbsp; DEAL QUEEN</div>
+    <div class="date-display" id="dateDisplay"></div>
+  </div>
+
+  <!-- XP BAR -->
+  <div class="xp-section">
+    <div class="xp-label">
+      <span>⭐ TODAY'S XP</span>
+      <span><span id="xpCurrent">0</span> / 750 XP</span>
+    </div>
+    <div class="xp-bar-outer">
+      <div class="xp-bar-inner" id="xpBar" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- TOP STATS -->
+  <div class="grid-3">
+    <div class="card gold">
+      <div class="card-title">🎫 Fun Tokens</div>
+      <div class="stat-value gold" id="tokenCount">0</div>
+      <div class="stat-sub">earned today</div>
+    </div>
+    <div class="card pink">
+      <div class="card-title">🔥 Streak</div>
+      <div class="stat-value pink" id="streakCount">3</div>
+      <div class="stat-sub">days on fire</div>
+    </div>
+    <div class="card mint">
+      <div class="card-title">✅ Boss Deals</div>
+      <div class="stat-value mint" id="dealsDone">0</div>
+      <div class="stat-sub">of 5 today</div>
+    </div>
+  </div>
+
+  <!-- VAULT -->
+  <div class="vault-card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+      <div>
+        <div class="vault-lock">🔐</div>
+        <div class="card-title" style="opacity:0.5; font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px;">THE VAULT</div>
+        <div class="vault-amount">$<span id="vaultAmount">0</span></div>
+        <div class="vault-tag">LOCKED & GROWING 🌱</div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <input class="spend-input" id="vaultInput" type="number" placeholder="Add to vault ($)" min="0" style="max-width:160px;" />
+          <button class="spend-btn" onclick="updateVault()" style="background:var(--mint);color:#111;">+ ADD</button>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:0.75rem; opacity:0.4; margin-bottom:4px;">THIS MONTH'S GOAL</div>
+        <div style="font-family:'Boogaloo',cursive; font-size:1.8rem; color:var(--mint);">$3,000</div>
+        <div style="font-size:0.75rem; color:var(--mint); margin-top:4px;"><span id="vaultPct">0% there 🚀</span></div>
+      </div>
+    </div>
+    <!-- mini progress -->
+    <div style="margin-top:14px;">
+      <div class="xp-bar-outer" style="height:10px;">
+        <div class="xp-bar-inner" style="width:0%; background: linear-gradient(90deg, var(--mint), #0099cc);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TODAY'S FUN CHALLENGE -->
+  <div class="fun-challenge">
+    <div class="challenge-emoji" id="challengeEmoji">🎵</div>
+    <div class="challenge-title">TODAY'S FUN UNLOCK</div>
+    <div class="challenge-desc" id="challengeDesc">Hit all 5 Boss Deals → You earn a FREE 30-min dance party playlist session. No guilt. Full volume. You earned it.</div>
+    <button class="challenge-btn" onclick="spinChallenge()">🎲 SPIN A NEW ONE</button>
+  </div>
+
+  <!-- BOSS DEALS -->
+  <div class="boss-section">
+    <div class="section-title">💥 Today's Boss Deals</div>
+
+    <div class="boss-deal" id="deal1" onclick="toggleDeal(1)">
+      <div class="deal-check" id="check1">📞</div>
+      <div class="deal-text">50 outbound calls before noon</div>
+      <div class="deal-xp">+150 XP</div>
+    </div>
+    <div class="boss-deal" id="deal2" onclick="toggleDeal(2)">
+      <div class="deal-check" id="check2">👥</div>
+      <div class="deal-text">5 contacts made before noon</div>
+      <div class="deal-xp">+100 XP</div>
+    </div>
+    <div class="boss-deal" id="deal3" onclick="toggleDeal(3)">
+      <div class="deal-check" id="check3">📅</div>
+      <div class="deal-text">2 appointments set</div>
+      <div class="deal-xp">+150 XP</div>
+    </div>
+    <div class="boss-deal" id="deal4" onclick="toggleDeal(4)">
+      <div class="deal-check" id="check4">🔥</div>
+      <div class="deal-text">Follow up on 5 warm prospects</div>
+      <div class="deal-xp">+100 XP</div>
+    </div>
+    <div class="boss-deal" id="deal5" onclick="toggleDeal(5)">
+      <div class="deal-check" id="check5">🏆</div>
+      <div class="deal-text">Close or advance 1 deal today</div>
+      <div class="deal-xp">+250 XP</div>
+    </div>
+  </div>
+
+  <!-- FUN TOKEN SPEND -->
+  <div class="card purple">
+    <div class="card-title" style="color: var(--yellow);">🎫 Fun Token Bank</div>
+    <div style="font-size:0.85rem; opacity:0.6; margin-bottom:4px;">Earn 1 token per Boss Deal. Tokens carry over daily! Tap a token to redeem it. 🎫</div>
+    <div class="tokens-row" id="tokenBank">
+      <!-- populated by JS -->
+    </div>
+    <div style="margin-top:14px; font-size:0.8rem; opacity:0.5;">🎁 3 tokens = coffee date with a friend &nbsp;|&nbsp; 5 tokens = Carrabba's on Derek 🍝</div>
+  </div>
+
+  <!-- DAILY FUN BUDGET TRACKER -->
+  <div class="spend-tracker">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="section-title" style="margin-bottom:0; font-size:1.3rem;">💸 Fun Budget Meter</div>
+      <div style="font-family:'Boogaloo',cursive; font-size:1.6rem; color:var(--yellow);">$<span id="spentAmount">0</span> / $<span id="budgetAmount">30</span></div>
+    </div>
+    <div class="spend-bar-outer">
+      <div class="spend-bar-inner" id="spendBar" style="width:0%; background: linear-gradient(90deg, var(--mint), var(--yellow));"></div>
+    </div>
+    <div class="spend-labels">
+      <span>$0 — Stay strong! 💪</span>
+      <span>$<span id="budgetLabel">30</span> — Budget max 🛑</span>
+    </div>
+    <div class="spend-input-row">
+      <input class="spend-input" id="spendInput" type="number" placeholder="Log a spend ($)" min="0" />
+      <button class="spend-btn" onclick="logSpend()">LOG IT</button>
+    </div>
+    <div id="spendWarning" style="font-size:0.8rem; color:var(--coral); margin-top:8px; min-height:18px;"></div>
+  </div>
+
+  <!-- COACH TIP -->
+  <div class="coach-tip">
+    <div class="tip-icon">👩‍💼</div>
+    <div class="tip-text">
+      <strong>Coach Reminder:</strong> The Vault money is <em>future fun</em> — vacations, experiences, freedom. Every dollar you lock away is a future YES to something amazing. Today's small wins = tomorrow's big adventures. 🌴
+    </div>
+  </div>
+
+</div>
+
+<!-- WIN POPUP -->
+<div class="popup-overlay" id="winPopup">
+  <div class="popup">
+    <div style="font-size:3rem;" id="popupEmoji">🏆</div>
+    <h2 id="popupTitle">BOSS LEVEL!</h2>
+    <p id="popupMsg">You crushed all 3 Boss Deals today! Your fun challenge is UNLOCKED. Go enjoy it — you EARNED it!</p>
+    <button class="popup-btn" onclick="closePopup()">LET'S GO! 🚀</button>
+  </div>
+</div>
+
+<script>
+  // ─── CONSTANTS ───────────────────────────────────────────────
+  const DAILY_BUDGET = 30;
+  const DEAL_XP = [150, 100, 150, 100, 250];
+  const TOTAL_XP = 750;
+  const DEAL_ICONS = ['📞','👥','📅','🔥','🏆'];
+
+  const CHALLENGES = [
+    { emoji: '🎵', desc: 'Hit all 5 Boss Deals → FREE 30-min dance party. No guilt. Full volume. You earned it.' },
+    { emoji: '☕', desc: 'Close 1 deal today → Treat yourself to your favorite coffee drink. Sip it like the winner you are.' },
+    { emoji: '📱', desc: 'Hit 50 calls before noon → 20 minutes of guilt-free social media scroll time after lunch.' },
+    { emoji: '🛁', desc: 'Complete all tasks before 4pm → Full luxurious evening routine. Face mask, candles, the works.' },
+    { emoji: '🎬', desc: 'Hit your call goal → One episode of your fav show tonight. Zero guilt. 100% earned.' },
+    { emoji: '🌮', desc: 'Close 1 deal → Order your favorite lunch. Celebration meal, not a splurge.' },
+    { emoji: '🎨', desc: 'Complete 3 Boss Deals → 15 minutes of creative time. Doodle, journal, whatever lights you up.' },
+    { emoji: '🌳', desc: 'Hit all 5 Boss Deals → 20-min walk outside. Sunshine = free and fabulous.' },
+    { emoji: '🍝', desc: 'Earn 5 tokens this week → Carrabba\'s on Derek. Dining like the queen you are.' },
+    { emoji: '💃', desc: 'Hit 2 appointments set → Pick your favorite playlist and drive with the windows down today.' },
+    { emoji: '🛍️', desc: 'Close 1 deal → Window shopping trip — look, vibe, NO buying. The fun is free.' },
+  ];
+
+  // ─── STATE (in-memory only, works perfectly on Vercel) ───────
+  let xp = 0;
+  let deals = [false, false, false, false, false];
+  let tokens = 0;
+  let spent = 0;
+  let streak = 3;
+  let vaultAmount = 0;
+  let challengeIdx = Math.floor(Math.random() * CHALLENGES.length);
+
+  // ─── INIT ────────────────────────────────────────────────────
+  document.getElementById('dateDisplay').textContent =
+    new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase();
+
+  document.getElementById('challengeEmoji').textContent = CHALLENGES[challengeIdx].emoji;
+  document.getElementById('challengeDesc').textContent  = CHALLENGES[challengeIdx].desc;
+  renderTokens();
+
+  // ─── XP ──────────────────────────────────────────────────────
+  function updateXP() {
+    const pct = Math.min((xp / TOTAL_XP) * 100, 100);
+    document.getElementById('xpBar').style.width = pct + '%';
+    document.getElementById('xpCurrent').textContent = xp;
+  }
+
+  // ─── DEALS ───────────────────────────────────────────────────
+  function toggleDeal(n) {
+    const idx = n - 1;
+    if (deals[idx]) return;
+
+    deals[idx] = true;
+    document.getElementById('deal' + n).classList.add('done');
+    document.getElementById('check' + n).textContent = '✅';
+
+    xp += DEAL_XP[idx];
+    tokens++;
+    document.getElementById('tokenCount').textContent = tokens;
+
+    const doneCnt = deals.filter(Boolean).length;
+    document.getElementById('dealsDone').textContent = doneCnt;
+
+    updateXP();
+    renderTokens();
+    spawnBurst(event.clientX, event.clientY, ['⭐','💥','🎯','✨','🔥'][Math.floor(Math.random()*5)]);
+
+    if (doneCnt === 5) {
+      setTimeout(() => showPopup('👑','ALL 5 BOSSES DOWN!','Bryttany, you are an absolute BAD***! Every Boss Deal crushed today. Your fun challenge is UNLOCKED. Go live your best life — you earned every second of it! 🎉'), 500);
+    } else if (doneCnt === 3) {
+      setTimeout(() => showPopup('🔥','HALFWAY THERE!','Three Boss Deals down — you\'re on FIRE! Two more and your fun challenge unlocks. You\'ve got this, queen!'), 400);
+    } else if (doneCnt === 1) {
+      setTimeout(() => showPopup('⭐','FIRST DEAL DOWN!','First Boss Deal complete! Momentum is building. Keep that energy — four more to unlock today\'s fun reward!'), 400);
+    }
+  }
+
+  // ─── TOKENS ──────────────────────────────────────────────────
+  function renderTokens() {
+    const bank = document.getElementById('tokenBank');
+    bank.innerHTML = '';
+    const slots = Math.max(tokens, 5);
+    for (let i = 0; i < slots; i++) {
+      const t = document.createElement('div');
+      const earned = i < tokens;
+      t.className = 'token' + (earned ? '' : ' spent');
+      t.textContent = '🎫';
+      t.title = earned ? 'Tap to redeem!' : 'Not yet earned';
+      if (earned) t.onclick = () => { tokens--; renderTokens(); document.getElementById('tokenCount').textContent = tokens; spawnBurstCenter('🎉'); };
+      bank.appendChild(t);
+    }
+  }
+
+  // ─── VAULT ───────────────────────────────────────────────────
+  function updateVault() {
+    const input = document.getElementById('vaultInput');
+    const val = parseFloat(input.value);
+    if (!val || val <= 0) return;
+    vaultAmount += val;
+    input.value = '';
+    document.getElementById('vaultAmount').textContent = vaultAmount.toLocaleString();
+    const pct = Math.min((vaultAmount / 3000) * 100, 100).toFixed(0);
+    document.querySelector('.vault-card .xp-bar-inner').style.width = pct + '%';
+    document.getElementById('vaultPct').textContent = pct + '% there 🚀';
+    spawnBurstCenter('🔐');
+    showPopup('🔐','VAULT UPDATED!','$' + vaultAmount.toLocaleString() + ' locked away. That\'s future fun, queen. It\'s growing! 🌱');
+  }
+
+  // ─── SPEND ───────────────────────────────────────────────────
+  function logSpend() {
+    const input = document.getElementById('spendInput');
+    const val = parseFloat(input.value);
+    if (!val || val <= 0) return;
+    spent += val;
+    input.value = '';
+    document.getElementById('spentAmount').textContent = spent.toFixed(0);
+    const pct = Math.min((spent / DAILY_BUDGET) * 100, 100);
+    const bar = document.getElementById('spendBar');
+    bar.style.width = pct + '%';
+    const warn = document.getElementById('spendWarning');
+    if (pct < 60) {
+      bar.style.background = 'linear-gradient(90deg, var(--mint), var(--yellow))';
+      warn.textContent = '✅ You\'re doing great! Budget under control.';
+      warn.style.color = 'var(--mint)';
+    } else if (pct < 90) {
+      bar.style.background = 'linear-gradient(90deg, var(--yellow), var(--coral))';
+      warn.textContent = '⚠️ Getting close to your limit! Pause before spending more.';
+      warn.style.color = 'var(--yellow)';
+    } else {
+      bar.style.background = 'linear-gradient(90deg, var(--coral), var(--pink))';
+      warn.textContent = '🛑 Budget maxed! Vault is protected. Future fun is safe.';
+      warn.style.color = 'var(--coral)';
+    }
+  }
+
+  // ─── CHALLENGE ───────────────────────────────────────────────
+  function spinChallenge() {
+    let newIdx;
+    do { newIdx = Math.floor(Math.random() * CHALLENGES.length); } while (newIdx === challengeIdx);
+    challengeIdx = newIdx;
+    document.getElementById('challengeEmoji').style.transition = 'transform 0.2s';
+    document.getElementById('challengeEmoji').style.transform = 'scale(0)';
+    setTimeout(() => {
+      document.getElementById('challengeEmoji').textContent = CHALLENGES[challengeIdx].emoji;
+      document.getElementById('challengeDesc').textContent  = CHALLENGES[challengeIdx].desc;
+      document.getElementById('challengeEmoji').style.transform = 'scale(1)';
+    }, 200);
+  }
+
+  // ─── FX ──────────────────────────────────────────────────────
+  function spawnBurst(x, y, emoji) {
+    const el = document.createElement('div');
+    el.className = 'burst';
+    el.textContent = emoji;
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1300);
+  }
+
+  function spawnBurstCenter(emoji) {
+    spawnBurst(window.innerWidth / 2, window.innerHeight / 2, emoji);
+  }
+
+  function showPopup(emoji, title, msg) {
+    document.getElementById('popupEmoji').textContent = emoji;
+    document.getElementById('popupTitle').textContent = title;
+    document.getElementById('popupMsg').textContent = msg;
+    document.getElementById('winPopup').classList.add('show');
+  }
+
+  function closePopup() {
+    document.getElementById('winPopup').classList.remove('show');
+  }
+</script>
+</body>
+</html>
